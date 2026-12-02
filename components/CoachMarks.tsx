@@ -92,10 +92,16 @@ export function CoachProvider({ children }: { children: ReactNode }) {
 
   const register = useCallback((name: string, ref: RefObject<any>) => { refs.current[name] = ref; }, []);
   // O ScrollView do ecrã visível (o último a registar-se).
+  // Pilha: ao desmontar o mais recente, volta a valer o anterior (ex.: Estatísticas → Visão geral).
+  const scrollers = useRef<Scroller[]>([]);
   const scrollerRef = useRef<Scroller | null>(null);
   const registerScroller = useCallback((fn: Scroller) => {
+    scrollers.current = [...scrollers.current.filter((f) => f !== fn), fn];
     scrollerRef.current = fn;
-    return () => { if (scrollerRef.current === fn) scrollerRef.current = null; };
+    return () => {
+      scrollers.current = scrollers.current.filter((f) => f !== fn);
+      scrollerRef.current = scrollers.current[scrollers.current.length - 1] ?? null;
+    };
   }, []);
   // Medidas do ecrã para usar dentro do efeito de medição.
   const geo = useRef({ h: 0, top: 0, bottom: 0 });

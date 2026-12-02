@@ -18,6 +18,7 @@ import Animated from 'react-native-reanimated';
 import { enterFade, PressableScale, tapHaptic } from '../lib/motion';
 import { loadAffirmationReminder, loadReminders, loadWalkthroughSeen, saveWalkthroughSeen } from '../storage/storage';
 import { CoachTarget, useCoach } from './CoachMarks';
+import { setHomeTab } from '../lib/homeTabBus';
 import { TUTORIAL_NO_TARGET, TUTORIAL_ORDER, TutorialStepId, tutorialPack } from '../data/tutorial';
 import { useData } from '../store/DataContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -70,10 +71,12 @@ export default function MainApp() {
       const startTutorial = () => {
         timer = null;
         const pack = tutorialPack(langRef.current);
-        const home = () => setTab('home');
+        const home = () => { setTab('home'); setHomeTab('overview'); };
+        const stats = () => { setTab('home'); setHomeTab('stats'); };
+        const support = () => setTab('support');
         const show: Record<TutorialStepId, () => void> = {
-          welcome: home, 'home-tabs': home, pillars: home, 'home-plan': home, 'home-severity': home, 'header-actions': home,
-          'support-now': () => setTab('support'), 'support-techniques': () => setTab('support'),
+          welcome: home, 'home-tabs': home, 'home-stats': stats, pillars: home, 'home-plan': home, 'home-severity': home, 'header-actions': home,
+          'support-now': support, 'support-techniques': support, 'support-mind': support, 'support-sounds': support,
           'calendar-card': () => setTab('calendar'), 'resources-list': () => setTab('resources'),
           tabbar: home, end: home,
         };
@@ -84,7 +87,7 @@ export default function MainApp() {
             text: pack.steps[id].text,
             show: show[id],
           })),
-          async () => { setTab('home'); await saveWalkthroughSeen(); coachStarting.current = false; },
+          async () => { setTab('home'); setHomeTab('overview'); await saveWalkthroughSeen(); coachStarting.current = false; },
         );
       };
       (async () => {

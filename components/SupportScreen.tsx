@@ -146,13 +146,15 @@ export default function SupportScreen({
       <CoachTarget name="support-techniques" style={{ gap: spacing.sm }}>
         <SubLabel label={gx.grp_body} />
         {grid(body)}
+      </CoachTarget>
+      <CoachTarget name="support-mind" style={{ gap: spacing.sm }}>
         <SubLabel label={gx.grp_mind} />
         {grid(mind)}
       </CoachTarget>
 
       {/* Sons */}
       <SectionHeader label={t('home.soundsTitle')} />
-      <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+      <CoachTarget name="support-sounds" style={{ flexDirection: 'row', gap: spacing.sm }}>
         {[
           { key: 'calm' as const, label: t('home.soundsCalm'), icon: 'leaf-outline' as const },
           { key: 'sleep' as const, label: t('home.soundsSleep'), icon: 'moon-outline' as const },
@@ -162,7 +164,7 @@ export default function SupportScreen({
             <Text style={{ color: colors.text, fontWeight: '600' }}>{x.label}</Text>
           </PressableScale>
         ))}
-      </View>
+      </CoachTarget>
     </ScrollView>
   );
 }
