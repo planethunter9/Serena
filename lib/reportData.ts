@@ -30,7 +30,6 @@ import type { ReportData, ReportSection } from './reportHtml';
 export type ReportPeriod = '30' | '90' | 'all';
 
 const arr = <T,>(x: T[] | null | undefined): T[] => (Array.isArray(x) ? x : []);
-const labelOf = (it: any) => (typeof it === 'string' ? it : it?.label ?? '');
 
 // Formata "AAAA-MM-DD" na língua da app (ex.: 05/11/2026, 11/5/2026).
 export function fmtDate(d: string, lang: Lang): string {

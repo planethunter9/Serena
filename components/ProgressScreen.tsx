@@ -46,6 +46,7 @@ import { changePct, countBy, fmtNum, heatmapGrid, lastDays, mean, Period, PERIOD
 import LineChart, { LinePoint } from './stats/LineChart';
 import BarChart from './stats/BarChart';
 import Heatmap from './stats/Heatmap';
+import { CoachTarget, useCoachScroll } from './CoachMarks';
 import ChartPicker, { ChartOption } from './stats/ChartPicker';
 
 type ChartId = 'anxiety' | 'severity' | 'exposures' | 'prediction' | 'mood' | 'heatmap' | 'freeDays' | 'dropped';
@@ -61,6 +62,7 @@ function expStreakOf(days: string[]): number {
 
 
 export default function ProgressScreen() {
+  const coachScroll = useCoachScroll();
   const { colors } = useTheme();
   const { lang } = useLang();
   const L = (pt: string, en: string) => tr2(lang, pt, en);
@@ -368,7 +370,7 @@ export default function ProgressScreen() {
   const curOpt = chartOptions.find((o) => o.id === chartView) ?? chartOptions[0];
 
   return (
-    <ScrollView contentContainerStyle={{ padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg, paddingBottom: 120 }}>
+    <ScrollView {...coachScroll} contentContainerStyle={{ padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg, paddingBottom: 120 }}>
       {/* Resumo: Geral / Semana + 4 indicadores */}
       <Card style={{ gap: spacing.md }}>
         <CardHeader icon="stats-chart-outline" title={L('Resumo', 'Summary')} />
@@ -392,9 +394,11 @@ export default function ProgressScreen() {
 
       {/* Gráficos: o título é um seletor; período por baixo */}
       <Card style={{ gap: spacing.md }}>
-        <ChartPicker value={chartView} onChange={setChartView} options={chartOptions} title={sx.choose} />
-        <Text style={{ color: colors.textMuted, fontSize: 13, lineHeight: 18, marginTop: -6 }}>{curOpt.desc}</Text>
-        {usesPeriod && <Segmented value={period} onChange={setPeriod} options={periodOpts} />}
+        <CoachTarget name="home-stats" style={{ gap: spacing.md }}>
+          <ChartPicker value={chartView} onChange={setChartView} options={chartOptions} title={sx.choose} />
+          <Text style={{ color: colors.textMuted, fontSize: 13, lineHeight: 18, marginTop: -6 }}>{curOpt.desc}</Text>
+          {usesPeriod && <Segmented value={period} onChange={setPeriod} options={periodOpts} />}
+        </CoachTarget>
         {renderChart()}
         {(chartView === 'anxiety' || chartView === 'severity' || chartView === 'mood' || chartView === 'exposures' || chartView === 'prediction' || chartView === 'freeDays') && (
           <Text style={{ color: colors.textMuted, fontSize: 11 }}>{sx.tapHint}</Text>

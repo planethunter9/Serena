@@ -53,6 +53,7 @@ import {
 import { useTheme } from '../theme/ThemeContext';
 import { radius, spacing } from '../theme/theme';
 import { CoachTarget, useCoachScroll } from './CoachMarks';
+import { onHomeTab } from '../lib/homeTabBus';
 import { Card } from './ui';
 
 type L = { pt: string; en: string };
@@ -87,6 +88,7 @@ export default function HomeScreen({ startDate }: { startDate: string }) {
   const L = (pt: string, en: string) => tr2(lang, pt, en);
 
   const [tab, setTab] = useState<'overview' | 'stats'>('overview');
+  useEffect(() => onHomeTab(setTab), []);
   // "Agora" fixado ao abrir (os dados também são carregados uma vez), para o desenho ser estável.
   const [nowMs] = useState(() => Date.now());
 
