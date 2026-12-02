@@ -12,7 +12,7 @@ import { groundText } from '../data/groundText';
 import { tr2, useLang } from '../i18n/i18n';
 import { useTheme } from '../theme/ThemeContext';
 import { radius, spacing } from '../theme/theme';
-import { CoachTarget } from './CoachMarks';
+import { CoachTarget, useCoachScroll } from './CoachMarks';
 import { disclaimer } from '../data/disclaimer';
 import { PressableScale } from '../lib/motion';
 import { ScreenTitle } from './ui';
@@ -70,6 +70,7 @@ export default function SupportScreen({
   onUnplanned: () => void;
   onUrgeSurf: () => void;
 }) {
+  const coachScroll = useCoachScroll();
   const { colors } = useTheme();
   const { t, lang } = useLang();
   const L = (pt: string, en: string) => tr2(lang, pt, en);
@@ -99,7 +100,7 @@ export default function SupportScreen({
   );
 
   return (
-    <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.md, paddingBottom: 120 }}>
+    <ScrollView {...coachScroll} contentContainerStyle={{ padding: spacing.xl, gap: spacing.md, paddingBottom: 120 }}>
       <ScreenTitle title={t('support.title')} />
 
       {/* Agora mesmo: o gatilho em destaque, as outras duas lado a lado */}

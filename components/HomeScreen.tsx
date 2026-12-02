@@ -52,7 +52,7 @@ import {
 } from '../storage/storage';
 import { useTheme } from '../theme/ThemeContext';
 import { radius, spacing } from '../theme/theme';
-import { CoachTarget } from './CoachMarks';
+import { CoachTarget, useCoachScroll } from './CoachMarks';
 import { Card } from './ui';
 
 type L = { pt: string; en: string };
@@ -78,6 +78,7 @@ function expStreakOf(days: string[]): number {
 }
 
 export default function HomeScreen({ startDate }: { startDate: string }) {
+  const coachScroll = useCoachScroll();
   const { colors, unlocked, ringColors, defaultRingColors } = useTheme();
   const { lang } = useLang();
   const hx = homeText(lang);
@@ -379,6 +380,7 @@ export default function HomeScreen({ startDate }: { startDate: string }) {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
+        <CoachTarget name="home-tabs">
         <View style={{ flexDirection: 'row', backgroundColor: colors.cardAlt, borderRadius: 999, padding: 4 }}>
           {(['overview', 'stats'] as const).map((v) => {
             const active = tab === v;
@@ -391,12 +393,13 @@ export default function HomeScreen({ startDate }: { startDate: string }) {
             );
           })}
         </View>
+        </CoachTarget>
       </View>
 
       {tab === 'stats' ? (
         <ProgressScreen />
       ) : (
-        <ScrollView contentContainerStyle={{ padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg, paddingBottom: 120 }}>
+        <ScrollView {...coachScroll} contentContainerStyle={{ padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg, paddingBottom: 120 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginBottom: -spacing.sm }}>
             <Pressable onPress={toggleReorder} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Ionicons name={reordering ? 'checkmark' : unlocked ? 'swap-vertical' : 'lock-closed-outline'} size={16} color={colors.primary} />
