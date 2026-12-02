@@ -8,7 +8,7 @@ import { LText, pick, TKey, useLang , tr2 } from '../i18n/i18n';
 import { loadResourcesOrder, saveResourcesOrder } from '../storage/storage';
 import { useTheme } from '../theme/ThemeContext';
 import { radius, spacing } from '../theme/theme';
-import { CoachTarget } from './CoachMarks';
+import { CoachTarget, useCoachScroll } from './CoachMarks';
 import Animated from 'react-native-reanimated';
 import { layoutSmooth, PressableScale } from '../lib/motion';
 import { ScreenTitle } from './ui';
@@ -36,6 +36,7 @@ export default function ResourcesScreen({
   onOpen: (id: string) => void;
   onSoon: (title: string) => void;
 }) {
+  const coachScroll = useCoachScroll();
   const { colors } = useTheme();
   const { t, lang } = useLang();
   const [order, setOrder] = useState<string[]>([]);
@@ -61,7 +62,7 @@ export default function ResourcesScreen({
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.md, paddingBottom: 120 }}>
+    <ScrollView {...coachScroll} contentContainerStyle={{ padding: spacing.xl, gap: spacing.md, paddingBottom: 120 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ flex: 1 }}>
           <ScreenTitle title={t('resources.title')} />
